@@ -221,12 +221,20 @@ jobs:
       # find that under `$HOME/.anvil` from Git Bash. The smoke below now
       # starts the bench through that script, so this step is what makes it
       # possible — and what keeps all three verified.
+      #
+      # The Python stubs are gitignored, so a clean checkout has none and the
+      # recipe generates them: `grpcio-tools` is what lets it, and the checks
+      # on the python folder are what keep that path from going unexercised.
       - name: "Smoke: the install folder resolves a runtime"
         working-directory: anvil
         run: |
+          python -m pip install --quiet grpcio-tools
           make install-executors
           test -f "$HOME/.anvil/executors/wasm/anvil-exec-wasm.exe"
           test -f "$HOME/.anvil/executors/wasm/executor.json"
+          test -f "$HOME/.anvil/executors/python/paso_pb2.py"
+          test -f "$HOME/.anvil/executors/python/paso_pb2_grpc.py"
+          test -f "$HOME/.anvil/executors/python/executor.json"
           # Resolved by the same module the editor resolves it with: the name
           # in the manifest is not the name of the file.
           node --input-type=module -e "

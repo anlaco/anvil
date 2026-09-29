@@ -229,10 +229,22 @@ fmt:
 ## the copy fails on a directory nobody asked for. Measured on Windows 11, with
 ## exactly that path in the error. The shell's own `$HOME` is `/c/Users/…` and
 ## names the same directory `os.homedir()` gives the editor.
+##
+## Python's `paso_pb2*.py` are generated and gitignored, so a fresh clone does
+## not have them: they are generated here when missing or older than
+## `paso.proto`. Without `grpc_tools` to generate them the Python executor is
+## not installed and the recipe says so — a WASM-only bench does not need
+## Python, and the editor's lookup of `runtime: python` then fails naming the
+## folder it looked in (ADR-0046, consequence g). Found on CI, whose clean
+## checkout was the first machine without stubs left over from a manual run.
 ANVIL_HOME ?= $$HOME/.anvil
 EXEC_DIR    = $(ANVIL_HOME)/executors
+# Windows ships `python`, not `python3`.
+PYTHON     ?= $(if $(filter Windows_NT,$(OS)),python,python3)
+PROTO       = crates/modelo/paso.proto
+PY_DIR      = executors/python
 install-executors:
-	@mkdir -p "$(EXEC_DIR)/wasm" "$(EXEC_DIR)/python"
+	@mkdir -p "$(EXEC_DIR)/wasm"
 	@if [ -x executors/wasm/target/release/anvil-exec-wasm$(EXE) ]; then \
 		cp executors/wasm/target/release/anvil-exec-wasm$(EXE) "$(EXEC_DIR)/wasm/"; \
 	elif [ -x executors/wasm/target/debug/anvil-exec-wasm$(EXE) ]; then \
@@ -241,12 +253,25 @@ install-executors:
 		echo "no bridge built: run 'make build' or 'make release' first" >&2; exit 1; \
 	fi
 	@cp executors/wasm/executor.json "$(EXEC_DIR)/wasm/"
-	@cp executors/python/executor.json executors/python/anvil-exec-python \
-	    executors/python/server.py executors/python/paso_pb2.py \
-	    executors/python/paso_pb2_grpc.py "$(EXEC_DIR)/python/"
-	@cp -r executors/python/anvil_step "$(EXEC_DIR)/python/"
-	@chmod +x "$(EXEC_DIR)/python/anvil-exec-python"
-	@echo "executors installed → $(EXEC_DIR)"
+	@if [ ! -f $(PY_DIR)/paso_pb2.py ] || [ ! -f $(PY_DIR)/paso_pb2_grpc.py ] \
+	    || [ $(PROTO) -nt $(PY_DIR)/paso_pb2.py ]; then \
+		if $(PYTHON) -c "import grpc_tools" 2>/dev/null; then \
+			$(PYTHON) -m grpc_tools.protoc -I crates/modelo \
+			    --python_out=$(PY_DIR) --grpc_python_out=$(PY_DIR) $(PROTO) || exit 1; \
+		else \
+			echo "python executor NOT installed: its stubs are missing or older than $(PROTO)," >&2; \
+			echo "  and '$(PYTHON) -m grpc_tools.protoc' is not available to generate them." >&2; \
+			echo "  Fix: $(PYTHON) -m pip install grpcio-tools, then make install-executors" >&2; \
+			echo "executors installed → $(EXEC_DIR) (wasm only)"; \
+			exit 0; \
+		fi; \
+	fi; \
+	mkdir -p "$(EXEC_DIR)/python" && \
+	cp $(PY_DIR)/executor.json $(PY_DIR)/anvil-exec-python $(PY_DIR)/server.py \
+	    $(PY_DIR)/paso_pb2.py $(PY_DIR)/paso_pb2_grpc.py "$(EXEC_DIR)/python/" && \
+	cp -r $(PY_DIR)/anvil_step "$(EXEC_DIR)/python/" && \
+	chmod +x "$(EXEC_DIR)/python/anvil-exec-python" && \
+	echo "executors installed → $(EXEC_DIR)"
 
 ## Smoke: runs the basic example with the freshly built binary.
 run: build

@@ -253,7 +253,9 @@ pip install grpcio-tools
 ## Generar los stubs
 
 Los ficheros `paso_pb2.py` y `paso_pb2_grpc.py` están **gitignored** (son
-generados). Tras clonar el repo —o si cambia `paso.proto`— regenerarlos:
+generados). `make install-executors` los genera solo si faltan o están
+desfasados respecto a `paso.proto`. Para correr el ejecutor desde el repo sin
+instalarlo, generarlos a mano:
 
 ```sh
 python3 -m grpc_tools.protoc \
