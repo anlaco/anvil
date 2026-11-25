@@ -1,0 +1,89 @@
+# =============================================================================
+# PLANTILLA DE SECUENCIA — BORRADOR DEL ESTÁNDAR (.yaml)
+# =============================================================================
+# Copia este fichero, renómbralo (p. ej. tp0123_fuente_12v.yaml) y sustituye
+# todo lo que va entre <ángulos>. Borra los bloques que no uses.
+#
+# La extensión .yaml dice que es un BORRADOR: puede usar cosas que anvil aún no
+# soporta. Las marcadas [borrador] son de ésas; si las usas,
+# `anvil plantilla.yaml --validate` las rechazará hasta que anvil llegue ahí.
+# Todo lo demás es formato que anvil ya valida. Ver README.md en esta carpeta.
+# =============================================================================
+
+name: <nombre_de_la_secuencia>
+
+# [borrador] Documentación de la secuencia.
+description: >-
+  <Qué prueba esta secuencia y por qué, en dos o tres líneas.>
+requirements: [<REQ-001>, <REQ-002>]
+metadata:
+  producto: <nombre / referencia del producto o placa>
+  revision_hw: <revisión hardware a la que aplica>
+  documento: <referencia del procedimiento, p. ej. TP-0123 rev B>
+  autor: <nombre o equipo>
+  fecha: <AAAA-MM-DD>
+  estado: <borrador | revisado | aprobado>
+  utillaje: <fixture / cama de pinchos / banco>
+
+# Quién hace el trabajo: un ejecutor por instrumento o utillaje. La dirección
+# es obligatoria; si aún no existe, 127.0.0.1 y un puerto distinto por ejecutor.
+executors:
+  - { name: fuente, type: grpc, host: 127.0.0.1, port: 9101 }  # <modelo de la fuente>
+  - { name: dmm,    type: grpc, host: 127.0.0.1, port: 9102 }  # <modelo del multímetro>
+
+# Constantes del documento: no cambian durante la prueba.
+file_globals:
+  v5_min: 4.75
+  v5_max: 5.25
+
+# Valores que se rellenan durante la prueba.
+locals:
+  respuesta: ""
+
+setup:
+  # [borrador] Pregunta al operador y espera.
+  - name: Colocar la placa en el utillaje
+    type: message_popup
+    message: Coloca la placa en el utillaje, cierra la tapa y pulsa OK.
+    buttons: [OK]
+
+  - name: Encender alimentación
+    type: action
+    module: fuente/encender
+    executor: fuente
+    inputs: { tension: 12.0, limite_corriente: 0.5 }
+    comment: Fuente a 12 V con límite de corriente de 0,5 A.
+
+main:
+  # Límites como expresiones: [borrador].
+  - name: Medir tensión de salida
+    type: numeric_limit
+    module: dmm/medir_tension_dc
+    executor: dmm
+    inputs: { punto: TP3, rango: 20 }
+    limit: { comparison: GELE, low: '${file_globals.v5_min}', high: '${file_globals.v5_max}', units: V }
+    requirements: [<REQ-001>]          # [borrador]
+    comment: Regulador de 5 V medido en TP3 respecto a GND (TP1). Tolerancia ±5 %.
+
+  # [borrador] Pregunta con respuesta, y un paso que la juzga.
+  - name: Preguntar por el LED
+    type: message_popup
+    message: ¿Está el LED D4 encendido en verde?
+    buttons: [Sí, No]
+    assign: { respuesta: '${result.button}' }
+
+  - name: LED de encendido correcto
+    type: pass_fail
+    condition: 'locals.respuesta == "Sí"'
+    requirements: [<REQ-002>]          # [borrador]
+
+cleanup:
+  - name: Apagar alimentación
+    type: action
+    module: fuente/apagar
+    executor: fuente
+
+  - name: Retirar la placa
+    type: message_popup
+    message: Abre la tapa y retira la placa.
+    buttons: [OK]
