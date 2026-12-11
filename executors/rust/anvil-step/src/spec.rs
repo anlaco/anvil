@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! The catalog: what a step is called and what it takes.
 //!
 //! **The signature is the catalog.** Names, types and which inputs are required

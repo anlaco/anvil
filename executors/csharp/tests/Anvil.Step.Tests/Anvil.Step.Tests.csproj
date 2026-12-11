@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 ANLACO -->
+<!-- SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO) -->
 <!--
   Tests of the authoring surface — what you write a step with, not the wire.
   The sibling of `executors/python/test_anvil_step.py`, which needs no grpcio

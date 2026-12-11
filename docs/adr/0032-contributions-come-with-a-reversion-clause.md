@@ -1,8 +1,11 @@
 # ADR-0032: Contributions come under a fiduciary agreement with a reversion clause
 
-- **Status:** Accepted as a direction. **Not in force**: no agreement text is
-  adopted or signed by this ADR, and until one is, `CONTRIBUTING.md` continues
-  to ask only for the DCO.
+- **Status:** Accepted. **In force** from the merge of
+  [ADR-0047](0047-the-cla-text-puts-adr-0032-in-force.md), which adopts
+  `CLA.md` as the agreement text (pending review by an intellectual property
+  lawyer). Before that it was accepted as a direction and not in force: no
+  agreement text was adopted or signed, and `CONTRIBUTING.md` asked only for the
+  DCO.
 - **Date:** 2026-09-05
 - **How it was decided:** by management, in this repo, before the project takes
   its first external contribution. The shape was given precisely: *"me gusta

@@ -19,7 +19,7 @@ edition = "2021"
 # quien lo usa (que son secreto industrial suyo).
 # Las librerías (wasi-grpc, wasi-visa) van Apache-2.0 a propósito: se linkan
 # en código ajeno y queremos que sus interfaces se adopten como referencia.
-license = "AGPL-3.0-or-later"
+license = "AGPL-3.0-only"
 
 [workspace.dependencies]
 modelo = { path = "crates/modelo" }

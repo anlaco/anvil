@@ -1,0 +1,27 @@
+# The licences the Rust dependencies of an Apache-2.0 crate may carry, checked by `cargo deny check licenses` in
+# .github/workflows/licenses.yml. Permissive licences and the file-level MPL-2.0 only: a strong copyleft dependency
+# (GPL, AGPL, LGPL, which links statically in Rust) would pass its terms on to everyone who links this code.
+# Pending review by an intellectual property lawyer.
+[graph]
+all-features = true
+
+[licenses]
+allow = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+confidence-threshold = 0.9
+unused-allowed-license = "allow"

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! The SDK's copy of the WIT is the bridge's copy.
 //!
 //! `wit/anvil-step.wit` is here because `wit_bindgen::generate!` resolves its

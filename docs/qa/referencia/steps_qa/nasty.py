@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-# Copyright 2026 ANLACO
+# SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 """A step that mints the worst payload the report format can be handed.
 
 `;` and `=` are what the CSV cell uses to pack `name=value` pairs, and a

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! The `#[step]` attribute. See the `anvil-step` crate for what it is for.
 
 use proc_macro::TokenStream;

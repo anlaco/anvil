@@ -1,14 +1,24 @@
 # Licencia
 
 Manifiesto de la estrategia de licencia de Anvil. Decisión de fondo:
-[ADR-0004](adr/0004-licencia-dual-agpl-apache.md). Texto base: sección
+[ADR-0004](adr/0004-licencia-dual-agpl-apache.md); la variante `-only`,
+[ADR-0048](adr/0048-anvil-is-agpl-3-0-only.md).
+
+> **Pendiente de revisión por un abogado de propiedad intelectual.** No es
+> asesoramiento legal.
+
+Titular: **Angel Laforga Olabarria (ANLACO)**. "ANLACO" no es todavía una
+persona jurídica; cuando exista una entidad, la titularidad podrá pasar a ella
+(ver [`CLA.md`](../CLA.md) §8). La licencia de cada fichero está en
+[`REUSE.toml`](../REUSE.toml) y los textos completos en
+[`LICENSES/`](../LICENSES/). Texto base: sección
 Licencia del `README.md` y [`LICENSE`](../LICENSE).
 
 ## La estrategia dual
 
 | Pieza | Licencia | Por qué |
 |---|---|---|
-| **anvil** (motor, cargador, modelo, expr, result_sink, host) | **AGPL-3.0-or-later** | Es el producto: se *usa*, no se linka. La AGPL impide que alguien lo cierre y lo revenda. |
+| **anvil** (motor, cargador, modelo, expr, result_sink, host) | **AGPL-3.0-only** | Es el producto: se *usa*, no se linka. La AGPL impide que alguien lo cierre y lo revenda. |
 | `wasi-grpc`, `wasi-visa` | **Apache-2.0** | Se linkan en código ajeno (los pasos). Queremos que se adopten como referencia. |
 | `executors/` (ejecutores de lenguaje) | **Apache-2.0** | Su SDK entra dentro del código de quien escribe un paso: `from anvil_step import step`. Es el mismo caso que `wasi-grpc`. Licencia propia en [`executors/LICENSE`](../executors/LICENSE), porque el `LICENSE` de la raíz es AGPL y sin una explícita ahí mandaría ése. |
 | Interfaces WIT | **Apache-2.0** | Igual: referencia adoptable. |
@@ -66,18 +76,29 @@ Aquí la AGPL **sí** aplica: si modificas Anvil y lo ofreces a terceros como
 servicio en red, debes publicar el fuente modificado (incluido por la red).
 Es **intencional**: protege el producto de que lo cierren y revendan. Si tu
 caso es ofrecer Anvil modificado comercialmente y no quieres publicar, se
-necesitará un **acuerdo de licencia comercial** (dual licensing). Hoy no hay
-uno; se valorará cuando llegue el caso.
+necesitará una **licencia comercial adicional**: el [CLA](../CLA.md) permite
+al titular concederla, siempre **además de** la AGPL y nunca en su lugar. Hoy
+no hay ninguna publicada; se valorará cuando llegue el caso.
 
 ## Contribuir (CLA/DCO)
 
-- Las contribuciones a Anvil (el producto AGPL) requieren **firmar** cada
-  commit (DCO — *Developer Certificate of Origin*) para confirmar autoría y
-  derecho a licenciar bajo AGPL-3.0-or-later.
-- No se exige CLA pesada en esta fase; el DCO basta. Ver
+- Las contribuciones se aceptan bajo el [acuerdo de contribución](../CLA.md)
+  (versión 1.1, compartida con Solder), que pone en vigor
+  [ADR-0032](adr/0032-contributions-come-with-a-reversion-clause.md) mediante
+  [ADR-0047](adr/0047-the-cla-text-puts-adr-0032-in-force.md). Resumen:
+  - el contribuidor **conserva su copyright** y concede una licencia amplia y
+    no exclusiva, con licencia de patentes;
+  - el titular puede dar **licencias adicionales**, comerciales incluidas,
+    **nunca en lugar** de la AGPL;
+  - el Anvil público se publica **siempre** bajo AGPL-3.0-only (o una AGPL
+    posterior), y las partes Apache-2.0 siguen en Apache-2.0;
+  - si el titular rompe esa promesa, transmite su posición fuera de ANLACO o
+    abandona el proyecto (24 meses sin release ni respuesta, más 90 días tras
+    un aviso público), **los derechos vuelven a sus autores**.
+- El DCO (`git commit -s`) sigue siendo bienvenido, pero es opcional. Ver
   [`CONTRIBUTING.md`](../CONTRIBUTING.md).
-- Loscopyright del producto son de sus mantenedores (ver
-  [`GOVERNANCE.md`](../GOVERNANCE.md)).
+- Las marcas "ANLACO" y "Solder" no van con el código: ver
+  [`TRADEMARKS.md`](../TRADEMARKS.md).
 
 ## Por qué no otra licencia
 

@@ -1,0 +1,58 @@
+# Checks the licences (ADR-0047): every file declares one through REUSE.toml, and every Rust and npm dependency carries a
+# licence its part accepts: the AGPL-3.0-only for the product (deny.toml), Apache-2.0 for the executors
+# (executors/*/deny.toml, no strong copyleft). It runs on `pull_request`, with a read-only token. A dependency that
+# fails is listed in the pull request and not changed without a decision.
+name: Licences
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      # v6.0.0
+      - uses: fsfe/reuse-action@676e2d560c9a403aa252096d99fcab3e1132b0f5
+
+  cargo-deny:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Each is its own workspace (ADR-0011, ADR-0024); anvil-host reads the root deny.toml.
+        workspace: [".", "packaging/anvil-host", "executors/rust", "executors/wasm"]
+    steps:
+      # The core workspace names wasi-grpc by `path = "../wasi-grpc"`: the same layout as ci.yml.
+      - uses: actions/checkout@v5
+        with:
+          path: anvil
+      - uses: actions/checkout@v5
+        with:
+          repository: anlaco/wasi-grpc
+          path: wasi-grpc
+      # v2.1.5
+      - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa
+        with:
+          manifest-path: anvil/${{ matrix.workspace }}/Cargo.toml
+          command: check licenses
+
+  npm:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: editor
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --ignore-scripts
+      - run: >-
+          npx --yes license-checker-rseidelsohn@4 --production --excludePrivatePackages --summary
+          --onlyAllow "0BSD;AGPL-3.0-only;AGPL-3.0-or-later;Apache-2.0;BlueOak-1.0.0;BSD-2-Clause;BSD-3-Clause;BSL-1.0;CC-BY-4.0;CC0-1.0;GPL-3.0-only;GPL-3.0-or-later;ISC;LGPL-2.1-only;LGPL-2.1-or-later;LGPL-3.0-only;LGPL-3.0-or-later;MIT;MIT-0;MPL-2.0;Python-2.0;Unlicense;Zlib"

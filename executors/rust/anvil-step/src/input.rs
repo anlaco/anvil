@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! Turning the sequence's parameters into the function's arguments.
 //!
 //! This is what `#[step]` leans on so it does not have to recognise types

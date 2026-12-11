@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! Write a step for Anvil in Rust: annotate a function, compile to WASM.
 //!
 //! This is the whole authoring surface. You never write a `run` that dispatches

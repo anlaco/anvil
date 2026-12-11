@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 ANLACO -->
+<!-- SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO) -->
 <!--
   The source generator that turns a marked method into a catalog entry
   (ADR-0038 §5).
