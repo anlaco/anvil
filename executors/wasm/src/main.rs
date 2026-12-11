@@ -1,5 +1,5 @@
 //! SPDX-License-Identifier: Apache-2.0
-//! Copyright 2026 ANLACO
+//! SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //!
 //! gRPC↔function bridge (ADR-0015): serves an Anvil step component `.wasm`
 //! (the `anvil:step` interface, a `run` function) as a gRPC executor on

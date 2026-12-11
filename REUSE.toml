@@ -1,0 +1,25 @@
+# The licence and copyright of every file, in the REUSE specification's form (https://reuse.software), checked by
+# `reuse lint` in .github/workflows/licenses.yml (ADR-0004, ADR-0047, ADR-0048). A header in the file itself wins.
+# Pending review by an intellectual property lawyer.
+version = 1
+
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Angel Laforga Olabarria (ANLACO)"
+SPDX-License-Identifier = "AGPL-3.0-only"
+
+# The language executors, their SDKs and the WIT interfaces are linked into other people's code (ADR-0004).
+[[annotations]]
+path = "executors/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Angel Laforga Olabarria (ANLACO)"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The generator writes an SPDX line into the code it emits, which `reuse lint` would read as this file's own; its own
+# header says the same as this annotation.
+[[annotations]]
+path = "executors/csharp/src/Anvil.Step.Generator/StepGenerator.cs"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Angel Laforga Olabarria (ANLACO)"
+SPDX-License-Identifier = "Apache-2.0"

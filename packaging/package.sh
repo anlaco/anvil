@@ -41,7 +41,7 @@ mkdir -p "$OUT/$NAME/ejemplos/departamento/dist" "$OUT/$NAME/executors/wasm"
 
 cp packaging/anvil-host/target/$TARGET/release/anvil "$OUT/$NAME/"
 cp README.md CHANGELOG.md "$OUT/$NAME/"
-cp LICENSE "$OUT/$NAME/LICENSE"                    # anvil: AGPL-3.0-or-later
+cp LICENSE "$OUT/$NAME/LICENSE"                    # anvil: AGPL-3.0-only
 cp executors/LICENSE "$OUT/$NAME/LICENSE.executors" # anvil-exec-wasm: Apache-2.0
 cp ejemplos/*.yseq ejemplos/*.yaml ejemplos/arrancar-banco.sh "$OUT/$NAME/ejemplos/"
 

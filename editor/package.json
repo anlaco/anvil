@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "description": "Graphical sequence editor for Anvil. Runs the engine guest in a plain browser, or wrapped by Electron for download (ADR-0037).",
-  "license": "AGPL-3.0-or-later",
+  "license": "AGPL-3.0-only",
   "homepage": "https://github.com/anlaco/anvil",
   "author": {
     "name": "ANLACO",
@@ -36,7 +36,7 @@
   "build": {
     "appId": "org.anlaco.anvil.editor",
     "productName": "Anvil Sequence Editor",
-    "copyright": "AGPL-3.0-or-later",
+    "copyright": "Copyright (C) 2026 Angel Laforga Olabarria (ANLACO)",
     "directories": {
       "output": "../dist-app",
       "buildResources": "electron/resources"

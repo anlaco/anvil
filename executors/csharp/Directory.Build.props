@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 ANLACO -->
+<!-- SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO) -->
 <!--
   Shared settings for every project under executors/csharp/.
 
@@ -19,7 +19,7 @@
     <Deterministic>true</Deterministic>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Authors>ANLACO</Authors>
-    <Copyright>Copyright 2026 ANLACO</Copyright>
+    <Copyright>Copyright (C) 2026 Angel Laforga Olabarria (ANLACO)</Copyright>
     <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
   </PropertyGroup>
 </Project>

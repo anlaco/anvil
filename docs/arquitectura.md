@@ -193,7 +193,7 @@ next to the time of a real instrument (RNF-04). There is no reason for
 ## License border (Apache / AGPL)
 
 ```
-AGPL-3.0-or-later                     Apache-2.0
+AGPL-3.0-only                         Apache-2.0
 ─────────────────────                ─────────────────────
 anvil (the product):                  wasi-grpc   (lib, linkable)
   motor, cargador, modelo,            wasi-visa   (lib, linkable, post-MVP)

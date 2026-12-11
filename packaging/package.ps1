@@ -52,7 +52,7 @@ New-Item -ItemType Directory -Force -Path (Join-Path $PkgDir "executors/wasm") |
 
 Copy-Item "packaging/anvil-host/target/$Target/release/anvil.exe" $PkgDir
 Copy-Item README.md, CHANGELOG.md $PkgDir
-Copy-Item LICENSE (Join-Path $PkgDir "LICENSE")                       # anvil: AGPL-3.0-or-later
+Copy-Item LICENSE (Join-Path $PkgDir "LICENSE")                       # anvil: AGPL-3.0-only
 Copy-Item executors/LICENSE (Join-Path $PkgDir "LICENSE.executors")   # anvil-exec-wasm: Apache-2.0
 Copy-Item ejemplos/*.yseq, ejemplos/*.yaml (Join-Path $PkgDir "ejemplos")
 

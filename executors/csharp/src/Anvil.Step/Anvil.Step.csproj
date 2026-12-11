@@ -1,5 +1,5 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
-<!-- Copyright 2026 ANLACO -->
+<!-- SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO) -->
 <!--
   The package a step author references. It goes inside their code, so it is
   Apache-2.0 and not the repo's AGPL (ADR-0004, ADR-0038).

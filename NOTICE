@@ -1,0 +1,18 @@
+Anvil
+Copyright (C) 2026 Angel Laforga Olabarria (ANLACO)
+
+Pending review by an intellectual property lawyer.
+
+Anvil is free software under the GNU Affero General Public License version 3
+(AGPL-3.0-only, see LICENSE), except for the parts below, which are under the
+Apache License 2.0 (see executors/LICENSE) so that they can be linked into
+anyone's code (ADR-0004):
+
+- executors/: the language executors and their SDKs.
+- the WIT interfaces (executors/**/wit/).
+
+REUSE.toml records the licence of every file in machine-readable form; the full
+texts are in LICENSES/.
+
+Contributions are accepted under the Contributor License Agreement in CLA.md.
+"ANLACO" and "Solder" are trademarks: see TRADEMARKS.md.

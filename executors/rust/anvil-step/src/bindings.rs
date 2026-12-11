@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //! The WIT side: `anvil:step@0.4.0`, and the only part of this crate that a
 //! step author never sees.
 //!

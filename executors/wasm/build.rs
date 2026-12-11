@@ -1,5 +1,5 @@
 //! SPDX-License-Identifier: Apache-2.0
-//! Copyright 2026 ANLACO
+//! SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //!
 //! Build script: genera el servicio tonic (server gRPC) desde `paso.proto`
 //! (el contrato del motor). El puente es nativo, así que tonic puede usarse

@@ -19,7 +19,7 @@ mantenedor en ese momento.
 
 | Rol | Qué puede |
 |---|---|
-| **Contribuidor** | Abrir issues y PRs (firmados con DCO). |
+| **Contribuidor** | Abrir issues y PRs (con el [CLA](CLA.md) firmado). |
 | **Mantenedor** (futuro) | Revisar y aprobar PRs; merge a `main`. |
 | **BDFL** | Decisión final; creación/destitución de mantenedores; ADRs fundacionales. |
 
@@ -61,5 +61,12 @@ contradecirse:
 
 Si el BDFL deja el proyecto sin sucesor designado, el equipo mantenedor
 (uno existente o uno formado por los contribuidores más activos) asume la
-dirección. La licencia AGPL-3.0-or-later permite un fork si la dirección se
+dirección. La licencia AGPL-3.0-only permite un fork si la dirección se
 estanca.
+
+Dirigir el proyecto no es lo mismo que ser titular de sus derechos. La
+titularidad y las licencias que conceden los contribuidores solo pasan a una
+entidad sin ánimo de lucro o sociedad que cree ANLACO, con todas las
+obligaciones del [CLA](CLA.md) (§8). Cualquier otra transmisión, o un abandono
+como el que define su §9 (24 meses sin release ni respuesta, más 90 días tras
+un aviso público), devuelve esos derechos a sus autores.

@@ -228,7 +228,9 @@ make check              # fmt + clippy for the Rust workspaces, dotnet format fo
 
 ## License
 
-**anvil is AGPL-3.0-or-later** (see [LICENSE](LICENSE)). anvil is the
+Copyright (C) 2026 Angel Laforga Olabarria (ANLACO). See [NOTICE](NOTICE).
+
+**anvil is AGPL-3.0-only** (see [LICENSE](LICENSE)). anvil is the
 product: it is *used*, not linked. The AGPL prevents anyone from closing it
 and reselling it, and **it does not affect your test sequences** — they are
 data you hand the sequencer, not a derivative work of it. The acceptance
@@ -245,3 +247,8 @@ The libraries it rests on are deliberately **Apache-2.0**:
 
 A test step **links** with the libraries, so copyleft there would infect the
 code of whoever uses them. In the sequencer it does not happen.
+Contributors sign the [Contributor License Agreement](CLA.md) once: they keep
+their copyright, and the public anvil stays under the AGPL for ever, or their
+rights come back to them. "ANLACO" and "Solder" are trademarks: see
+[TRADEMARKS.md](TRADEMARKS.md). The licensing texts are pending review by an
+intellectual property lawyer.

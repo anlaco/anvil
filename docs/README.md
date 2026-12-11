@@ -56,7 +56,7 @@ docs/
 ├─ licencia.md                dual AGPL / Apache licensing strategy
 ├─ paridad-teststand.md       what Anvil does and does not do vs. TestStand (generated)
 ├─ roadmap.md                 milestones M0 → M4+ with MVP vs. post-MVP
-├─ adr/                       decisions already made (immutable), 0001–0046
+├─ adr/                       decisions already made (immutable), 0001–0048
 │                             see "The ADRs, by area" below
 ├─ planes/                    milestone plans (m4-nucleo, m4b, m5-ext)
 ├─ qa/                        campaign reports + executable checks
@@ -133,8 +133,10 @@ Anvil does when it cannot judge) and
   invocation, and it takes the exit that already runs `cleanup` at every level
   of the stack. It arrives as one byte on stdin, reports `inconclusive` rather
   than a green nobody earned, and there is no Abort. Accepted, not implemented.
-- **Governance** — 0032: contributions and the reversion clause (a direction,
-  not yet in force).
+- **Governance** — 0032: contributions and the reversion clause, in force
+  through [0047](adr/0047-the-cla-text-puts-adr-0032-in-force.md), which adopts
+  `CLA.md` and names the holder; [0048](adr/0048-anvil-is-agpl-3-0-only.md):
+  Anvil is `AGPL-3.0-only`, like Solder. Both pending legal review.
 
 ADRs up to 0022 are in Spanish; from 0023 they are in English.
 

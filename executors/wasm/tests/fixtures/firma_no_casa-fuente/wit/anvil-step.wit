@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Copyright 2026 ANLACO
+// SPDX-FileCopyrightText: 2026 Angel Laforga Olabarria (ANLACO)
 //
 // The version lives in the package name and travels with the artifact:
 // wasmtime refuses to instantiate a component that does not match. **There is

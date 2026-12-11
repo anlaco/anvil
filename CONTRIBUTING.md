@@ -115,37 +115,33 @@ despacho por nombre. Un cambio al contrato (`paso.proto`) **o** a
 - **Estilo de código:** el del entorno (`cargo fmt`); comentarios como los
   existentes: concisos, explican el *por qué*.
 
-## Firmado (DCO)
+## Acuerdo de contribución (CLA)
 
-Cada commit se firma con **DCO** (*Developer Certificate of Origin*):
-confirma que eres autor del cambio y tienes derecho a licenciarlo bajo
-AGPL-3.0-or-later (ver [`docs/licencia.md`](docs/licencia.md)).
+Antes de que se integre tu primer PR firmas una vez el
+[acuerdo de contribución](CLA.md) (versión 1.1, el de Solder;
+[ADR-0047](docs/adr/0047-the-cla-text-puts-adr-0032-in-force.md), que pone en
+vigor [ADR-0032](docs/adr/0032-contributions-come-with-a-reversion-clause.md)).
+Conservas el copyright de tu código y das a Angel Laforga Olabarria (ANLACO) una
+licencia para ofrecerlo **también** bajo otras condiciones, comerciales
+incluidas, pero nunca en lugar de la AGPL: el Anvil público sigue en
+AGPL-3.0-only para siempre, y si esa promesa se rompe o el proyecto se abandona,
+los derechos vuelven a ti. El texto está pendiente de revisión por un abogado de
+propiedad intelectual.
 
-```sh
-git commit -s -m "feat: ..."
-```
+Un bot comenta en tu primer PR; firmas respondiendo con este comentario exacto:
 
-El `-s` añade la línea `Signed-off-by:`.
+> I have read the CLA Document and I hereby sign the CLA
 
-**Hoy el DCO es lo único que se pide.** Está previsto añadir un acuerdo de
-contribución —del tipo del [FLA-2.0 de la FSFE][fla]— que permita a Anvil
-conceder **licencias adicionales** a quien no pueda usar AGPL, y que a cambio
-comprometa a Anvil a seguir publicando bajo AGPL, con **reversión de los
-derechos a sus autores** si alguna vez dejara de hacerlo. La dirección está
-decidida en [ADR-0032](docs/adr/0032-contributions-come-with-a-reversion-clause.md);
-el texto no está adoptado ni revisado, así que **no se pide firmar nada**. Esta
-nota está aquí para que nadie contribuya sin saber hacia dónde va.
+**El DCO sigue siendo bienvenido, pero es opcional**: `git commit -s` añade
+`Signed-off-by:` y certifica que tienes derecho a aportar el cambio.
 
-Tu autoría es tuya en cualquier caso: tu nombre queda en la historia y en el
-`Signed-off-by`.
-
-[fla]: https://fsfe.org/activities/fla/fla.en.html
+Tu autoría es tuya en cualquier caso: tu nombre queda en la historia.
 
 ## Flujo de PR
 
 1. Abre un issue primero para cambios grandes (cambios al contrato, a la
    semántica o nuevos ADRs). Para arreglos pequeños, va directo a PR.
-2. Rama desde `main`, commits firmados con DCO.
+2. Rama desde `main`; CLA firmado (el DCO es opcional).
 3. Describe el *qué* y el *por qué*; enlaza el issue y, si aplica, el ADR.
 4. `cargo test` verde.
 5. Revisión por un mantenedor (ver [`GOVERNANCE.md`](GOVERNANCE.md)).
