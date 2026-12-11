@@ -1,7 +1,7 @@
 # ADR-0048: Anvil is AGPL-3.0-only, like Solder
 
-- **Status:** Proposed. **Pending review by an intellectual property lawyer
-  before it is merged.**
+- **Status:** Accepted on 2026-12-11, merged with ADR-0047. **Legal review
+  still pending.**
 - **Date:** 2026-12-11
 - **How it was decided:** by management, in the brief of ADR-0047, which asks
   that Solder and Anvil carry the same variant of the AGPL and names

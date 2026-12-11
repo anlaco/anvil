@@ -1,7 +1,9 @@
 # ADR-0047: The text of `CLA.md` puts ADR-0032 in force
 
-- **Status:** Proposed. **Pending review by an intellectual property lawyer
-  before it is merged**, and pending the holder's choice in §Open question.
+- **Status:** Accepted on 2026-12-11 and merged without waiting for a lawyer
+  (*"ya hablaremos con un abogado cuando tengamos más de 10 euros en la
+  cuenta"*). **Legal review still pending**, and so is the holder's choice in
+  §Open question.
 - **Date:** 2026-12-11
 - **How it was decided:** by management, in a brief that orders licences,
   holder and contributor agreements across ANLACO's repositories, and in the

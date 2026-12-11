@@ -136,7 +136,7 @@ Anvil does when it cannot judge) and
 - **Governance** — 0032: contributions and the reversion clause, in force
   through [0047](adr/0047-the-cla-text-puts-adr-0032-in-force.md), which adopts
   `CLA.md` and names the holder; [0048](adr/0048-anvil-is-agpl-3-0-only.md):
-  Anvil is `AGPL-3.0-only`, like Solder. Both pending legal review.
+  Anvil is `AGPL-3.0-only`, like Solder. Both accepted; legal review pending.
 
 ADRs up to 0022 are in Spanish; from 0023 they are in English.
 
